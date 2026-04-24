@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خدمات سيارات متنقلة - كراج النهر الهادي</title>
+  <meta name="description" content="خدمة سيارات متنقلة في الكويت: تبديل بطاريات، بنشر، زيت، وميكانيك. نصل إليك أينما كنت.">
+
+  <!-- Bootstrap RTL -->
+  <link id="bootstrap-css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* === Variables === */
+    :root {
+      --primary: #0f172a;
+      --secondary: #2563eb;
+      --accent: #f59e0b;
+      --success: #22c55e;
+      --bg-light: #f8fafc;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --radius: 16px;
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+      --shadow-hover: 0 20px 40px -15px rgba(37, 99, 235, 0.3);
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    /* === Navbar === */
+    .navbar {
+      background-color: #fff;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+      padding: 1rem 0;
+      transition: all 0.3s ease;
+    }
+    
+    .navbar.scrolled {
+      padding: 0.5rem 0;
+      box-shadow: var(--shadow);
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--primary) !important;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-link {
+      color: var(--text-main) !important;
+      font-weight: 500;
+      margin: 0 10px;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--secondary);
+      transition: width 0.3s;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .btn-lang {
+      background: var(--bg-light);
+      border: 2px solid #e2e8f0;
+      font-weight: 700;
+      color: var(--primary);
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      transition: all 0.3s;
+    }
+
+    .btn-lang:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* === Hero Section === */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 8rem 0 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background-image: url('https://placehold.co/1920x1080/1e3a8a/transparent?text=.');
+        background-size: cover;
+        opacity: 0.1;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      opacity: 0.9;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-cta {
+      background-color: var(--accent);
+      color: #fff;
+      padding: 1rem 2.5rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      border-radius: 50px;
+      border: none;
+      box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(245, 158, 11, 0.4);
+      color: #fff;
+    }
+
+    /* === Section Titles === */
+    .section-title {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      position: relative;
+      display: inline-block;
+      padding-bottom: 15px;
+    }
+
+    .section-title h2::after {
+      content: '';
+      width: 60px;
+      height: 4px;
+      background-color: var(--secondary);
+      border-radius: 4px;
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 1rem auto 0;
+    }
+
+    /* === Services Cards === */
+    .service-card {
+      background: #fff;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      height: 100%;
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--secondary);
+    }
+
+    .service-img {
+      height: 200px;
+      width: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    
+    .service-card:hover .service-img {
+        transform: scale(1.05);
+    }
+
+    .service-body {
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .service-body h4 {
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      color: var(--primary);
+    }
+
+    /* === Other Services Grid === */
+    #other-services {
+      background-color: #fff;
+    }
+
+    .other-service-item {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      border-radius: var(--radius);
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+      background: var(--bg-light);
+    }
+    
+    .other-service-item:hover {
+      background-color: #fff;
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--secondary);
+    }
+
+    .os-icon {
+      width: 80px;
+      height: 80px;
+      background: #fff;
+      color: var(--secondary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      margin: 0 auto 1.5rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+    }
+    
+    .other-service-item:hover .os-icon {
+        background: var(--secondary);
+        color: #fff;
+        transform: rotate(360deg);
+    }
+
+    .other-service-item h5 {
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        font-size: 1.2rem;
+    }
+
+    /* === Why Us === */
+    .feature-box {
+      text-align: center;
+      padding: 2rem;
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: transform 0.3s;
+    }
+
+    .feature-box:hover {
+        transform: scale(1.05);
+    }
+
+    /* === Map Section (Image Link Only) === */
+    #map-section {
+      background-color: #fff;
+    }
+
+    .map-link-wrapper {
+        display: block;
+        position: relative;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+    }
+
+    .map-link-wrapper:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-hover);
+    }
+
+    .map-image {
+        width: 100%;
+        height: auto;
+        min-height: 350px;
+        object-fit: cover;
+        display: block;
+        /* Make image slightly darker by default to show it's interactive */
+        filter: brightness(0.9);
+        transition: filter 0.3s;
+    }
+
+    .map-link-wrapper:hover .map-image {
+        filter: brightness(1);
+    }
+
+    /* === Footer === */
+    footer {
+      background-color: var(--primary);
+      color: #fff;
+      padding: 3rem 0;
+      text-align: center;
+    }
+
+    /* === WhatsApp Button === */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 30px;
+      z-index: 999;
+      background-color: var(--success);
+      color: white;
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 35px;
+      box-shadow: 0 5px 20px rgba(34, 197, 94, 0.4);
+      text-decoration: none;
+      transition: all 0.3s;
+      animation: bounce 2s infinite;
+    }
+
+    html[dir="rtl"] .whatsapp-btn { left: 30px; right: auto; }
+    html[dir="ltr"] .whatsapp-btn { right: 30px; left: auto; }
+
+    .whatsapp-btn:hover {
+      transform: scale(1.1);
+      color: white;
+      animation: none;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+      40% {transform: translateY(-15px);}
+      60% {transform: translateY(-7px);}
+    }
+
+    /* === Responsive === */
+    @media (max-width: 768px) {
+      .hero { padding: 6rem 0 3rem; }
+      .hero h1 { font-size: 2.2rem; }
+      .section-title h2 { font-size: 2rem; }
+      .btn-cta { width: 100%; display: block; }
+      .map-image { min-height: 250px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <span style="color: var(--secondary);">⚡</span> <span data-lang-key="nav_brand">كراج النهر الهادي</span>
+      </a>
+      
+      <div class="d-flex align-items-center order-lg-last">
+        <button class="btn-lang me-2" onclick="toggleLanguage()" id="lang-btn">EN</button>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#services" data-lang-key="nav_services">خدمات البطاريات</a></li>
+          <li class="nav-item"><a class="nav-link" href="#other-services" data-lang-key="nav_other">خدماتنا الأخرى</a></li>
+          <li class="nav-item"><a class="nav-link" href="#why" data-lang-key="nav_why">لماذا نحن</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact" data-lang-key="nav_contact">اتصل بنا</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container position-relative">
+      <div class="row align-items-center">
+        <div class="col-lg-7 text-center text-lg-start">
+          <h1 data-lang-key="hero_title">خدمة سيارات متنقلة شاملة في الكويت</h1>
+          <p data-lang-key="hero_subtitle">تبديل بطاريات، بنشر، زيت، وميكانيك. نأتيك أينما كنت بورشة متكاملة ومحترفين.</p>
+          <a href="https://wa.me/96555150444" class="btn btn-cta" target="_blank">
+            <span data-lang-key="hero_cta">اطلب خدمة الآن</span> &larr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Services (Batteries) -->
+  <section id="services" class="py-5">
+    <div class="container">
+      <div class="section-title">
+        <h2 data-lang-key="services_title">خدمات البطاريات</h2>
+        <p data-lang-key="services_desc">نوفر أفضل الماركات العالمية مع ضمان وتركيب فوري</p>
+      </div>
+      <div class="row g-4">
+        
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <img src="./asset/img/kghk.png" class="service-img" alt="Battery Replacement">
+            <div class="service-body">
+              <h4 data-lang-key="serv1_title">تبديل البطاريات</h4>
+              <p data-lang-key="serv1_desc">استبدال فوري للبطارية التالفة بأخرى أصلية مع ضمان رسمي.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <img src="./asset/img/diagnose-mercedes-benz-s500-w140-1024x576 (1).webp" class="service-img" alt="Checkup">
+            <div class="service-body">
+              <h4 data-lang-key="serv2_title">تشخيص الأعطال</h4>
+              <p data-lang-key="serv2_desc">فحص كمبيوتر كامل للكهرباء والدينامو لمعرفة سبب العطل.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <img src="asset/img/33.jpg" class="service-img" alt="Emergency">
+            <div class="service-body">
+              <h4 data-lang-key="serv3_title">إنقاذ طوارئ</h4>
+              <p data-lang-key="serv3_desc">خدمة 24/7 لبدء التشغيل (Jump Start) في حال نفاد البطارية.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Other Services Section -->
+  <section id="other-services" class="py-5">
+    <div class="container">
+      <div class="section-title">
+        <h2 data-lang-key="other_title">خدمات متنقلة إضافية</h2>
+        <p data-lang-key="other_subtitle">ورشة متكاملة تصل إليك.. صيانة شاملة لسيارتك</p>
+      </div>
+      
+      <div class="row g-4">
+          <div class="col-6 col-lg-3 col-md-6">
+              <div class="other-service-item">
+                  <div class="os-icon">🛢️</div>
+                  <h5 data-lang-key="os1_title">تبديل زيت</h5>
+                  <p class="small text-muted" data-lang-key="os1_desc">زيوت أصلية وتغيير فلاتر بسرعة.</p>
+              </div>
+          </div>
+          <div class="col-6 col-lg-3 col-md-6">
+              <div class="other-service-item">
+                  <div class="os-icon">🌧️</div>
+                  <h5 data-lang-key="os2_title">تبديل مساحات</h5>
+                  <p class="small text-muted" data-lang-key="os2_desc">سفايف ومساحات لرؤية واضحة.</p>
+              </div>
+          </div>
+          <div class="col-6 col-lg-3 col-md-6">
+              <div class="other-service-item">
+                  <div class="os-icon">🛞</div>
+                  <h5 data-lang-key="os3_title">بنشر متنقل</h5>
+                  <p class="small text-muted" data-lang-key="os3_desc">إصلاح الإطارات أو تبديلها في موقعك.</p>
+              </div>
+          </div>
+          <div class="col-6 col-lg-3 col-md-6">
+              <div class="other-service-item">
+                  <div class="os-icon">🔧</div>
+                  <h5 data-lang-key="os4_title">ميكانيك وكهرباء</h5>
+                  <p class="small text-muted" data-lang-key="os4_desc">صيانة المحرك والتمديدات الكهربائية.</p>
+              </div>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us Section -->
+  <section id="why" class="py-5" style="background-color: var(--bg-light);">
+    <div class="container">
+      <div class="section-title">
+        <h2 data-lang-key="why_title">لماذا نحن الخيار الأفضل؟</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="feature-box">
+            <h3 class="mb-3" style="color: var(--secondary);">⚡</h3>
+            <h5 data-lang-key="why1_title">سرعة فائقة</h5>
+            <p class="text-muted small" data-lang-key="why1_desc">وصول خلال 30 دقيقة لأغلب مناطق الكويت.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-box">
+            <h3 class="mb-3" style="color: var(--success);">🛡️</h3>
+            <h5 data-lang-key="why2_title">ضمان حقيقي</h5>
+            <p class="text-muted small" data-lang-key="why2_desc">استبدال مجاني في حال وجود عطل مصنعي.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-box">
+            <h3 class="mb-3" style="color: var(--accent);">💰</h3>
+            <h5 data-lang-key="why3_title">أسعار منافسة</h5>
+            <p class="text-muted small" data-lang-key="why3_desc">نوفر لك أفضل الماركات بأسعار الجملة.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map Section Updated: Just Image Link -->
+  <section id="map-section" class="py-5">
+    <div class="container">
+      <div class="section-title">
+        <h2 data-lang-key="map_title">موقعنا</h2>
+      </div>
+      
+      <!-- 
+           This is now a pure image link. 
+           Replace the src URL with your actual map image if you have one.
+           Currently using a placeholder for demonstration.
+      -->
+      <a href="https://maps.app.goo.gl/x6cndTNTmgkmAboX9?g_st=iw"target="_blank" class="map-link-wrapper">
+          <img src="./asset/img/jdfu.png" class="map-image" alt="Map Location">
+      </a>
+      
+  </section>
+
+  <!-- Contact Footer -->
+  <footer id="contact">
+    <div class="container">
+      <h3 data-lang-key="footer_cta">جاهزون لخدمتك الآن</h3>
+      <p class="mt-3 mb-4" data-lang-key="footer_desc">اتصل بنا للحصول على استشارة مجانية وعرض سعر فوري</p>
+      <a href="tel:+96555150444" class="btn btn-light fw-bold me-2 mb-2"> +965 55150444 </a>
+      <p class="mt-5 small opacity-50">&copy; 2024 <span data-lang-key="nav_brand">كراج النهر الهادي</span></p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Button -->
+  <a href="https://wa.me/96555150444" class="whatsapp-btn" target="_blank" aria-label="WhatsApp">
+    💬
+  </a>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Language Data
+    const data = {
+        ar: {
+            nav_brand: "كراج النهر الهادي",
+            nav_services: "خدمات البطاريات",
+            nav_other: "خدماتنا الأخرى",
+            nav_why: "لماذا نحن",
+            nav_contact: "اتصل بنا",
+            hero_title: "خدمة سيارات متنقلة شاملة في الكويت",
+            hero_subtitle: "تبديل بطاريات، بنشر، زيت، وميكانيك. نأتيك أينما كنت بورشة متكاملة ومحترفين.",
+            hero_cta: "اطلب خدمة الآن",
+            services_title: "خدمات البطاريات",
+            services_desc: "نوفر أفضل الماركات العالمية مع ضمان وتركيب فوري",
+            serv1_title: "تبديل البطاريات",
+            serv1_desc: "استبدال فوري للبطارية التالفة بأخرى أصلية مع ضمان رسمي.",
+            serv2_title: "تشخيص الأعطال",
+            serv2_desc: "فحص كمبيوتر كامل للكهرباء والدينامو لمعرفة سبب العطل.",
+            serv3_title: "إنقاذ طوارئ",
+            serv3_desc: "خدمة 24/7 لبدء التشغيل (Jump Start) في حال نفاد البطارية.",
+            other_title: "خدمات متنقلة إضافية",
+            other_subtitle: "ورشة متكاملة تصل إليك.. صيانة شاملة لسيارتك",
+            os1_title: "تبديل زيت",
+            os1_desc: "زيوت أصلية وتغيير فلاتر بسرعة.",
+            os2_title: "تبديل مساحات",
+            os2_desc: "سفايف ومساحات لرؤية واضحة.",
+            os3_title: "بنشر متنقل",
+            os3_desc: "إصلاح الإطارات أو تبديلها في موقعك.",
+            os4_title: "ميكانيك وكهرباء",
+            os4_desc: "صيانة المحرك والتمديدات الكهربائية.",
+            why_title: "لماذا نحن الخيار الأفضل؟",
+            why1_title: "سرعة فائقة",
+            why1_desc: "وصول خلال 30 دقيقة لأغلب مناطق الكويت.",
+            why2_title: "ضمان حقيقي",
+            why2_desc: "استبدال مجاني في حال وجود عطل مصنعي.",
+            why3_title: "أسعار منافسة",
+            why3_desc: "نوفر لك أفضل الماركات بأسعار الجملة.",
+            map_title: "موقعنا",
+            footer_cta: "جاهزون لخدمتك الآن",
+            footer_desc: "اتصل بنا للحصول على استشارة مجانية وعرض سعر فوري"
+        },
+        en: {
+            nav_brand: "Al-Nahr Al-Hadi",
+            nav_services: "Battery Services",
+            nav_other: "Other Services",
+            nav_why: "Why Us",
+            nav_contact: "Contact",
+            hero_title: "Comprehensive Mobile Car Services in Kuwait",
+            hero_subtitle: "Battery replacement, tires, oil change, and mechanic. A fully equipped workshop coming to you.",
+            hero_cta: "Request Service Now",
+            services_title: "Battery Services",
+            services_desc: "We provide the best global brands with warranty and instant installation",
+            serv1_title: "Battery Replacement",
+            serv1_desc: "Instant replacement with genuine battery and official warranty.",
+            serv2_title: "Fault Diagnosis",
+            serv2_desc: "Full computer check for electrical systems and alternator.",
+            serv3_title: "Emergency Rescue",
+            serv3_desc: "24/7 Jump Start service for dead batteries.",
+            other_title: "Additional Mobile Services",
+            other_subtitle: "A complete workshop coming to you... comprehensive maintenance",
+            os1_title: "Oil Change",
+            os1_desc: "Genuine oils and filter changes done fast.",
+            os2_title: "Wiper Blades",
+            os2_desc: "New wipers for clear vision in all weather.",
+            os3_title: "Mobile Tire Repair",
+            os3_desc: "On-site tire repair or replacement.",
+            os4_title: "Mechanic & Electric",
+            os4_desc: "Engine maintenance and electrical wiring.",
+            why_title: "Why Choose Us?",
+            why1_title: "Super Fast",
+            why1_desc: "Arrival within 30 minutes for most areas.",
+            why2_title: "Real Warranty",
+            why2_desc: "Free replacement in case of manufacturing defects.",
+            why3_title: "Competitive Prices",
+            why3_desc: "Top brands at wholesale prices.",
+            map_title: "Our Location",
+            footer_cta: "Ready to Serve You",
+            footer_desc: "Contact us for a free consultation and instant quote"
+        }
+    };
+
+    let currentLang = 'ar';
+    const langBtn = document.getElementById('lang-btn');
+    const html = document.documentElement;
+    const bootstrapCss = document.getElementById('bootstrap-css');
+
+    function toggleLanguage() {
+        currentLang = currentLang === 'ar' ? 'en' : 'ar';
+        
+        document.querySelectorAll('[data-lang-key]').forEach(el => {
+            const key = el.getAttribute('data-lang-key');
+            if (data[currentLang][key]) {
+                el.textContent = data[currentLang][key];
+            }
+        });
+
+        if (currentLang === 'en') {
+            html.setAttribute('dir', 'ltr');
+            html.setAttribute('lang', 'en');
+            langBtn.textContent = 'عربي';
+            bootstrapCss.href = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css";
+        } else {
+            html.setAttribute('dir', 'rtl');
+            html.setAttribute('lang', 'ar');
+            langBtn.textContent = 'EN';
+            bootstrapCss.href = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css";
+        }
+    }
+
+    // Navbar Scroll Effect
+    window.addEventListener('scroll', function() {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+  </script>
+</body>
+</html>
